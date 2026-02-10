@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Raise Repair Ticket</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Asset:</label>
+    <select name="asset">
+        {% for asset in assets %}
+            <option value="{{ asset.id }}">{{ asset.name }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Issue:</label><br>
+    <textarea name="issue"></textarea>
+
+    <br><br>
+    <button type="submit">Submit</button>
+</form>
+{% endblock %}

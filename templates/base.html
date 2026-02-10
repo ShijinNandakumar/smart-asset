@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Asset System</title>
+</head>
+<body>
+    <h2>Smart Asset & Inventory Management</h2>
+    <hr>
+
+    {% if user.is_authenticated %}
+        Logged in as {{ user.username }} |
+        <a href="{% url 'logout' %}">Logout</a>
+    {% endif %}
+
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

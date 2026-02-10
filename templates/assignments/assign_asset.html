@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Assign Asset</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Asset:</label>
+    <select name="asset">
+        {% for asset in assets %}
+            <option value="{{ asset.id }}">{{ asset.name }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Employee:</label>
+    <select name="employee">
+        {% for emp in employees %}
+            <option value="{{ emp.id }}">{{ emp.username }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <button type="submit">Assign</button>
+</form>
+{% endblock %}

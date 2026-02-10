@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Admin Dashboard</h3>
+
+<p>Total Assets: {{ asset_count }}</p>
+<p>Total Inventory Items: {{ inventory_count }}</p>
+<p>Open Repair Tickets: {{ repair_count }}</p>
+
+<hr>
+
+<h4>Asset Status</h4>
+<canvas id="assetChart" width="400" height="200"></canvas>
+
+<h4>Repair Ticket Status</h4>
+<canvas id="repairChart" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const assetCtx = document.getElementById('assetChart').getContext('2d');
+new Chart(assetCtx, {
+    type: 'bar',
+    data: {
+        labels: ['Available', 'Assigned', 'Under Repair'],
+        datasets: [{
+            label: 'Assets',
+            data: [
+                {{ asset_available }},
+                {{ asset_assigned }},
+                {{ asset_repair }}
+            ],
+            backgroundColor: ['green', 'blue', 'orange']
+        }]
+    }
+});
+
+const repairCtx = document.getElementById('repairChart').getContext('2d');
+new Chart(repairCtx, {
+    type: 'pie',
+    data: {
+        labels: ['Open', 'In Progress', 'Closed'],
+        datasets: [{
+            data: [
+                {{ repair_open }},
+                {{ repair_progress }},
+                {{ repair_closed }}
+            ],
+            backgroundColor: ['red', 'yellow', 'green']
+        }]
+    }
+});
+</script>
+
+{% endblock %}

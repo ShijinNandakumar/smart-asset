@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Employee Dashboard</h3>
+
+<h4>My Assigned Assets</h4>
+<ul>
+    {% for a in assignments %}
+        <li>{{ a.asset.name }} ({{ a.asset.status }})</li>
+    {% empty %}
+        <li>No assets assigned</li>
+    {% endfor %}
+</ul>
+{% endblock %}
